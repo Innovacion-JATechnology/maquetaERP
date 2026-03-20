@@ -1,0 +1,286 @@
+﻿/* Wrapping element */
+/* Set some basic padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Set widths on the form inputs since otherwise they're 100% wide */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/* Responsive: Portrait tablets and up */
+@media screen and (min-width: 768px) {
+    .body-content {
+        padding: 0;
+    }
+} 
+
+/* ===== Tema ===== */
+
+
+.btn-blue {
+    background-color: #221D8A !important;
+    color: #ffffff !important; 
+    border: 2px solid #ffffff !important;
+    font-weight: 600;
+}
+
+    .btn-blue:hover {
+        background-color: #8FFA4F !important;
+        color: #221D8A !important; /* azul corporativo */
+        border: 2px solid #221D8A !important;
+    }
+
+
+/* ===== Tema ERP (clean + hover pro) ===== */
+
+.erp-tile {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    border: 2px solid #221D8A;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    color: #221D8A;
+    position: relative;
+    overflow: hidden;
+}
+
+    /* barra verde SOLO en hover */
+    .erp-tile::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0px;
+        background: #8FFA4F;
+        transition: height 0.25s ease;
+    }
+
+    /* hover */
+    .erp-tile:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2); /* sombra más amplia */
+        border-color: #8FFA4F;
+    }
+
+        /* aparece la barra */
+        .erp-tile:hover::before {
+            height: 4px;
+        }
+
+    /* links */
+    .erp-tile a {
+        display: block;
+        height: 100%;
+        text-decoration: none;
+        color: #221D8A;
+    }
+
+/* iconos */
+.erp-tile-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #221D8A;
+    transition: color 0.25s ease;
+}
+
+/* icono cambia en hover */
+.erp-tile:hover .erp-tile-icon {
+    color: #8FFA4F;
+}
+
+/* texto secundario */
+.erp-tile p {
+    color: rgba(34, 29, 138, 0.7);
+}
+
+/* ===== Submódulos estilo ERP ===== */
+
+.erp-subtile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 2px solid #221D8A;
+    border-radius: 12px;
+    padding: 18px;
+    text-decoration: none;
+    color: #221D8A;
+    transition: all 0.25s ease;
+    height: 100%;
+}
+
+    /* icono */
+    .erp-subtile i {
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+
+    /* texto */
+    .erp-subtile span {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    /* hover */
+    .erp-subtile:hover {
+        transform: translateY(-4px);
+        border-color: #8FFA4F;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+        .erp-subtile:hover i {
+            color: #8FFA4F;
+        }
+
+
+/* ===== Animación Modal ERP ===== */
+
+/* estado inicial */
+.modal.fade .modal-dialog {
+    transform: translateY(30px) scale(0.96);
+    opacity: 0;
+    transition: all 0.35s ease;
+}
+
+/* cuando abre */
+.modal.show .modal-dialog {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* backdrop más suave */
+.modal-backdrop.show {
+    opacity: 0.4;
+}
+
+/* animación interna */
+.erp-subtile {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+    /* delay progresivo */
+    .erp-subtile:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+
+    .erp-subtile:nth-child(2) {
+        animation-delay: 0.1s;
+    }
+
+    .erp-subtile:nth-child(3) {
+        animation-delay: 0.15s;
+    }
+
+    .erp-subtile:nth-child(4) {
+        animation-delay: 0.2s;
+    }
+
+    .erp-subtile:nth-child(5) {
+        animation-delay: 0.25s;
+    }
+
+    .erp-subtile:nth-child(6) {
+        animation-delay: 0.3s;
+    }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   ERP – GLOBAL TABLE THEME
+   Applies to all <table class="table"> including GridView
+   ========================================================= */
+
+/* Header (primary) */
+.table thead th,
+.table tr th,
+.table tr td.HeaderStyle,
+.table tr td.header,
+.table tr td[scope="col"] {
+    background: #221D8A !important;
+    color: #8FFA4F !important;
+    font-weight: 700 !important;
+    border-bottom: 2px solid #221D8A !important;
+    text-align: center !important;
+}
+
+    /* Header links */
+    .table thead th a,
+    .table tr th a,
+    .table tr td.HeaderStyle a,
+    .table tr td.header a {
+        color: #8FFA4F !important;
+        text-decoration: none;
+        font-weight: inherit;
+    }
+
+        .table thead th a:hover,
+        .table tr th a:hover,
+        .table tr td.HeaderStyle a:hover {
+            text-decoration: underline;
+        }
+
+/* Body cells */
+.table td, .table th {
+    vertical-align: middle !important;
+    text-align: center !important;
+}
+
+/* Optional hover style */
+.table-hover tbody tr:hover {
+    background-color: rgba(34, 29, 138, 0.08);
+}
+
+/* Links inside any table */
+.table a,
+.table a:visited {
+    color: #221D8A !important;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .table a:hover {
+        text-decoration: underline;
+    }
+
+/* Blue border wrapper (optional helper class) */
+.grid-wrapper {
+    border: 3px solid #221D8A;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+/* ====== Líneas grises entre filas ====== */
+.table tbody tr {
+    border-bottom: 1px solid #d5d5d5; /* Gris suave */
+}
+
+    /* Evitar borde en la última fila (opcional) */
+    .table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+/* ====== Líneas verticales grises entre columnas (opcional) ====== */
+.table td {
+    border-right: 1px solid #e6e6e6;
+}
+
+    .table td:last-child {
+        border-right: none;
+    }
