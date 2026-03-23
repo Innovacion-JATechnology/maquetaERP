@@ -3,7 +3,8 @@
 
 <!DOCTYPE html>
 <html lang="es">
-<head runat="server">
+<head runat="server" >
+
 
     
 <style>
@@ -79,7 +80,11 @@
                          alt="ERP Cepesmar" />
                     <span>ERP Cepesmar</span>
                 </a>
+                
 
+                        <li class="nav-item d-none d-md-flex align-items-center me-3" id="parentModulePlaceholder">
+                            <a class="nav-link text-white fs-4 fw-semibold" href="#" id="parentModuleLink" style="font-weight:600"></a>
+                        </li>
                 <!-- Botón hamburguesa (móvil) -->
                 <button type="button"
                         class="navbar-toggler"
@@ -95,8 +100,19 @@
                 <div id="mainNavbar" class="collapse navbar-collapse">
                     <!-- Items a la derecha -->
                     <ul class="navbar-nav ms-auto">
+                        <!-- parent module link placeholder -->
+
+
+
                         <li class="nav-item">
                             <a class="nav-link" runat="server" href="~/Inicio.aspx">Inicio</a>
+                        </li>
+                        <!-- Toggle sidebar button -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="toggleSidebarBtn" role="button" title="Ocultar/Mostrar menú lateral">
+                                <i class="bi bi-layout-sidebar-reverse" id="toggleSidebarIcon"></i>
+                                <span class="ms-1 d-none d-sm-inline" id="toggleSidebarText">Ocultar menú</span>
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -106,20 +122,82 @@
         <div class="container body-content">
             <!-- Usa SOLO uno de estos IDs según tus páginas -->
             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
-            <!-- o si usas MainContent en tus páginas, usa este en su lugar e inhabilita el otro -->
+            <!--  si usas MainContent en tus páginas, usa este en su lugar e inhabilita el otro -->
             <!-- <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder> -->
 
             <hr />
             <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - ERP Cepesmar</p>
+                <p>&copy; <%: DateTime.Now.Year %> - ERP JA Tecnology </p>
+
+
             </footer>
         </div>
     </form>
 
-    <!-- Bootstrap 5 Bundle JS (incluye Popper). Cárgalo al final del body -->
+    <!-- Bootstrap 5 Bundle JS (incluye Popper). -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
             crossorigin="anonymous"></script>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('toggleSidebarBtn');
+            var icon = document.getElementById('toggleSidebarIcon');
+            var text = document.getElementById('toggleSidebarText');
+
+            function isHidden() {
+                try {
+                    return localStorage.getItem('sidebarHidden') === '1';
+                } catch (e) { return false; }
+            }
+
+            function applyState(hidden) {
+                var els = document.getElementsByClassName('sidebar');
+                for (var i = 0; i < els.length; i++) {
+                    if (hidden) els[i].classList.add('d-none'); else els[i].classList.remove('d-none');
+                }
+                if (icon) icon.className = hidden ? 'bi bi-layout-sidebar' : 'bi bi-layout-sidebar-reverse';
+                if (text) text.textContent = hidden ? 'Mostrar menú' : 'Ocultar menú';
+            }
+
+            if (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var hidden = !isHidden();
+                    try { localStorage.setItem('sidebarHidden', hidden ? '1' : '0'); } catch (ex) {}
+                    applyState(hidden);
+                });
+            }
+
+            // Apply saved state on load
+            document.addEventListener('DOMContentLoaded', function () {
+                applyState(isHidden());
+            });
+        })();
+    </script>
+    <script>
+        // show parent module in navbar when subpages include parentName and parentUrl
+        (function () {
+            function getQueryParam(name) {
+                var re = new RegExp('[?&]' + name + '=([^&#]*)', 'i');
+                var m = window.location.search.match(re);
+                return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                var parentName = getQueryParam('parentName');
+                var parentUrl = getQueryParam('parentUrl');
+                if (parentName) {
+                    var placeholder = document.getElementById('parentModulePlaceholder');
+                    var link = document.getElementById('parentModuleLink');
+                    if (placeholder && link) {
+                        link.textContent = " Módulo-> " + parentName;
+                        link.href = parentUrl || '#';
+                        placeholder.classList.remove('d-none');
+                    }
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
-``

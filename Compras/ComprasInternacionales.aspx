@@ -64,7 +64,7 @@
                                 <div class="col-md-5 d-flex align-items-center gap-2">
                                   
                                     <img src="../images/CapturadeCargas.png" height="55" alt="Cargas" />
-                                    <h3 class="mb-0" style="color: #2B399B; font-weight: 700;">Captura de Cargas / Embarques
+                                    <h3 class="mb-0" style="color: #2B399B; font-weight: 700;">Compras Internacionales 
           </h3>
                                 </div>
 

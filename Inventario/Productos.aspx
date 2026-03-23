@@ -17,7 +17,7 @@
 
         <!-- Título + Buscador -->
         <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
-            <h4 class="section-title m-0">Inventario &raquo; Catálogo</h4>
+            <h4 class="section-title m-0">  Catálogo</h4>
 
             <div class="search-bar">
                 <div class="input-group">
